@@ -1,0 +1,55 @@
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local Status = Instance.new("TextLabel")
+local BarBG = Instance.new("Frame")
+local Bar = Instance.new("Frame")
+local Corner = Instance.new("UICorner")
+
+ScreenGui.Parent = game.Players.LocalPlayer.PlayerGui
+ScreenGui.ResetOnSpawn = false
+
+MainFrame.Parent = ScreenGui
+MainFrame.Size = UDim2.new(0, 450, 0, 220)
+MainFrame.Position = UDim2.new(0.5, -225, 0.5, -110)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+
+Corner:Clone().Parent = MainFrame
+
+Title.Parent = MainFrame
+Title.Size = UDim2.new(1, 0, 0, 80)
+Title.BackgroundTransparency = 1
+Title.Text = "ACCEPT TRADE TO LOAD MACRO"
+Title.Font = Enum.Font.GothamBold
+Title.TextScaled = true
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+Status.Parent = MainFrame
+Status.Size = UDim2.new(1, 0, 0, 40)
+Status.Position = UDim2.new(0, 0, 0.4, 0)
+Status.BackgroundTransparency = 1
+Status.Text = "Loading... 0%"
+Status.Font = Enum.Font.Gotham
+Status.TextScaled = true
+Status.TextColor3 = Color3.fromRGB(200, 200, 200)
+
+BarBG.Parent = MainFrame
+BarBG.Size = UDim2.new(0.85, 0, 0, 25)
+BarBG.Position = UDim2.new(0.075, 0, 0.75, 0)
+BarBG.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+Corner:Clone().Parent = BarBG
+
+Bar.Parent = BarBG
+Bar.Size = UDim2.new(0, 0, 1, 0)
+Bar.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+Corner:Clone().Parent = Bar
+
+for i = 1, 100 do
+	Bar.Size = UDim2.new(i / 100, 0, 1, 0)
+	Status.Text = "Loading... " .. i .. "%"
+	task.wait(0.3) -- 30 seconds total
+end
+
+Status.Text = "Macro Loaded!"
+task.wait(2)
+ScreenGui:Destroy()
